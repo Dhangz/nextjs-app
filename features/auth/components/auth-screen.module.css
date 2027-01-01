@@ -19,89 +19,6 @@
   font-family: var(--font-geist-sans), sans-serif;
 }
 
-.header {
-  display: flex;
-  width: min(1120px, 100%);
-  min-height: 64px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.headerBrand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--auth-ink);
-  text-decoration: none;
-}
-
-.headerBrandMark {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border: 1px solid #e6dcfa;
-  border-radius: 12px;
-  background: var(--auth-accent-soft);
-  color: var(--auth-accent);
-  font-size: 17px;
-  font-weight: 750;
-}
-
-.headerBrandCopy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.headerBrandCopy strong {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
-}
-
-.headerBrandCopy > span {
-  color: var(--auth-muted);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-}
-
-.headerActions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid #eee8f8;
-  border-radius: 12px;
-  background: #faf8fe;
-}
-
-.headerButton {
-  min-height: 38px;
-  padding-inline: 16px;
-  border-radius: 9px;
-  color: #6b5b82;
-  font-size: 12px;
-  font-weight: 650;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.headerButton:hover {
-  background: #fff;
-  color: var(--auth-accent);
-}
-
-.headerActions .headerButton[aria-current="page"] {
-  background: var(--auth-accent);
-  color: #fff;
-}
-
-.headerActions .headerButton[aria-current="page"]:hover {
-  background: var(--auth-accent-hover);
-}
-
 .authCard {
   width: min(1120px, 100%);
   min-height: 690px;
@@ -124,7 +41,7 @@
   border-right: 0;
   background-image:
     linear-gradient(145deg, rgba(45, 28, 91, 0.72), rgba(34, 24, 58, 0.62)),
-    url("/Kalayaan-Island-12feb2026.jpeg");
+    url("/Thitu_Island_Filipino_sheltered_port_construction.jpg");
   background-position: center;
   background-size: cover;
   color: #fff;
@@ -169,12 +86,29 @@
   z-index: 1;
 }
 
+.logoGroup {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.municipalLogo,
+.bagongLogo {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  object-position: center;
+}
+
 .municipalLogo {
   width: 80px;
   height: 80px;
-  flex: 0 0 auto;
-  object-fit: cover;
-  object-position: center;
+}
+
+.bagongLogo {
+  width: 54px;
+  height: 50px;
 }
 
 .brandMessage {
@@ -442,9 +376,10 @@
 }
 
 .submitButton {
+  position: relative;
   display: flex;
   min-height: 46px;
-  justify-content: space-between;
+  justify-content: center;
   padding: 0 16px;
   border-radius: 8px;
   background: var(--auth-accent);
@@ -452,11 +387,18 @@
   font-weight: 600;
 }
 
+.submitButton :global(.mantine-Button-label) {
+  width: 100%;
+  justify-content: center;
+}
+
 .submitButton:hover {
   background: var(--auth-accent-hover);
 }
 
-.submitButton span {
+.submitArrow {
+  position: absolute;
+  right: 16px;
   font-size: 17px;
   font-weight: 400;
 }
@@ -556,8 +498,48 @@
     margin-bottom: clamp(20px, 5vh, 52px);
   }
 
+  .mobileBrand {
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .mobileBrand .municipalLogo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .mobileBrand .bagongLogo {
+    width: 34px;
+    height: 32px;
+  }
+
+  .mobileBrand .logoGroup {
+    gap: 5px;
+  }
+
   .formTitle {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobileBrand {
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .mobileBrand .municipalLogo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mobileBrand .bagongLogo {
+    width: 28px;
+    height: 26px;
+  }
+
+  .mobileBrand .logoGroup {
+    gap: 4px;
   }
 }
 

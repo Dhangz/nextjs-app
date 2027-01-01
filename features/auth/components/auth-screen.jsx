@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import SiteHeader from "./site-header";
 import {
   Anchor,
   Button,
@@ -58,41 +59,7 @@ export default function AuthScreen({ mode }) {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link
-          className={styles.headerBrand}
-          href="/login"
-          aria-label="Kalayaan MDRRMO portal"
-        >
-          <span className={styles.headerBrandMark} aria-hidden="true">
-            K
-          </span>
-          <span className={styles.headerBrandCopy}>
-            <strong>Kalayaan MDRRMO</strong>
-            <span>OPERATIONS PORTAL</span>
-          </span>
-        </Link>
-        <nav className={styles.headerActions} aria-label="Account navigation">
-          <Button
-            component={Link}
-            href="/login"
-            variant="subtle"
-            className={styles.headerButton}
-            aria-current={mode !== "signup" ? "page" : undefined}
-          >
-            Login
-          </Button>
-          <Button
-            component={Link}
-            href="/signup"
-            variant="subtle"
-            className={styles.headerButton}
-            aria-current={mode === "signup" ? "page" : undefined}
-          >
-            Sign up
-          </Button>
-        </nav>
-      </header>
+      <SiteHeader activePage={mode === "signup" ? "signup" : "login"} />
 
       <section className={styles.authCard} aria-label="Account access">
         <aside className={styles.brandPanel}>
@@ -101,14 +68,22 @@ export default function AuthScreen({ mode }) {
             href="/login"
             aria-label="Kalayaan MDRRMO portal home"
           >
-            <Image
-              className={styles.municipalLogo}
-              src="/kalayaan-seal.png"
-              alt="Municipality of Kalayaan seal"
-              width={640}
-              height={337}
-              unoptimized
-            />
+            <span className={styles.logoGroup}>
+              <Image
+                className={styles.municipalLogo}
+                src="/kalayaan_logo.png"
+                alt="Municipality of Kalayaan seal"
+                width={1990}
+                height={1987}
+              />
+              <Image
+                className={styles.bagongLogo}
+                src="/Bagong_Pilipinas_logo.png"
+                alt="Bagong Pilipinas logo"
+                width={1280}
+                height={1193}
+              />
+            </span>
             <span>MDRRMO Kalayaan</span>
           </Link>
 
@@ -169,14 +144,22 @@ export default function AuthScreen({ mode }) {
 
         <div className={styles.formPanel}>
           <div className={styles.mobileBrand}>
-            <Image
-              className={styles.municipalLogo}
-              src="/kalayaan-seal.png"
-              alt="Municipality of Kalayaan seal"
-              width={640}
-              height={337}
-              unoptimized
-            />
+            <span className={styles.logoGroup}>
+              <Image
+                className={styles.municipalLogo}
+                src="/kalayaan_logo.png"
+                alt="Municipality of Kalayaan seal"
+                width={1990}
+                height={1987}
+              />
+              <Image
+                className={styles.bagongLogo}
+                src="/Bagong_Pilipinas_logo.png"
+                alt="Bagong Pilipinas logo"
+                width={1280}
+                height={1193}
+              />
+            </span>
             <span>MDRRMO Kalayaan</span>
           </div>
 
@@ -251,7 +234,9 @@ export default function AuthScreen({ mode }) {
 
               <Button type="submit" className={styles.submitButton} fullWidth>
                 {content.button}
-                <span aria-hidden="true">→</span>
+                <span className={styles.submitArrow} aria-hidden="true">
+                  →
+                </span>
               </Button>
             </form>
 

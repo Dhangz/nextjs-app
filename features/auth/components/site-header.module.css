@@ -1,0 +1,147 @@
+.header {
+  display: flex;
+  width: min(1120px, 100%);
+  min-height: 88px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid #eeebf2;
+}
+
+.brand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  color: #282432;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  object-position: center;
+  width: 48px;
+  height: 48px;
+}
+
+.brandCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandCopy strong {
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -0.3px;
+}
+
+.brandCopy > span {
+  color: #716d7b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navButton {
+  display: inline-flex;
+  min-width: 88px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 17px;
+  border-radius: 9px;
+  color: #7c3aed;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.navButton:hover {
+  background: #f5f0ff;
+}
+
+.activeButton {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.activeButton:hover {
+  background: #6326c8;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .header {
+    min-height: 72px;
+    gap: 8px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brandCopy strong {
+    font-size: 12px;
+  }
+
+  .brandCopy > span {
+    font-size: 7px;
+    letter-spacing: 0.55px;
+  }
+
+  .navigation {
+    gap: 2px;
+  }
+
+  .navButton {
+    min-width: 64px;
+    min-height: 36px;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brandCopy strong {
+    font-size: 11px;
+  }
+
+  .brandCopy > span {
+    display: none;
+  }
+
+  .navButton {
+    padding-inline: 7px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navButton {
+    transition: none;
+  }
+}
